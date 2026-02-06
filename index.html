@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moda Roofing LLC | Premium Roofing & Exterior Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --white: #fafaf9;
+  --cream: #f5f0eb;
+  --charcoal: #1a1a1a;
+  --slate: #2d2d2d;
+  --warm-gray: #8a8279;
+  --accent: #c4642a;
+  --accent-light: #d4845a;
+  --accent-dark: #a34e1a;
+  --green: #2a6e4e;
+  --blue-dark: #1b2d3a;
+  --border: rgba(138,130,121,0.15);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== PRELOADER ===== */
+.preloader {
+  position: fixed; inset:0; z-index:9999;
+  background: var(--black);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.6s, visibility 0.6s;
+}
+.preloader.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+.preloader-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem,5vw,4rem);
+  color: var(--white);
+  letter-spacing: 0.15em;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+/* ===== NAVBAR ===== */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  padding: 0 clamp(1.5rem,4vw,4rem);
+  height: 80px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: all 0.4s;
+}
+nav.scrolled {
+  height: 64px;
+  background: rgba(10,10,10,0.97);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.nav-logo .logo-icon {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  color: white;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left:0;
+  width: 0; height: 1.5px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--accent) !important;
+  color: var(--white) !important;
+  padding: 0.6rem 1.4rem;
+  border-radius: 6px;
+  font-weight: 600 !important;
+  transition: background 0.3s, transform 0.2s !important;
+}
+.nav-cta:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
+.nav-cta::after { display: none !important; }
+.nav-phone {
+  color: var(--white) !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+}
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 8px;
+}
+.hamburger span {
+  width: 24px; height: 2px; background: var(--white);
+  transition: all 0.3s;
+}
+.mobile-menu {
+  display: none;
+  position: fixed; inset:0; z-index: 999;
+  background: rgba(10,10,10,0.98);
+  padding: 100px 2rem 2rem;
+  flex-direction: column; gap: 1.5rem;
+  align-items: center;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--white); text-decoration: none;
+  font-size: 1.25rem; font-weight: 500;
+  font-family: 'Playfair Display', serif;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center;
+  background: var(--black);
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset:0;
+  background:
+    linear-gradient(135deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.4) 50%, rgba(10,10,10,0.7) 100%),
+    url('https://images.unsplash.com/photo-1632759145351-1d592919f522?w=1920&q=80') center/cover;
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom { from{transform:scale(1)} to{transform:scale(1.05)} }
+.hero-content {
+  position: relative; z-index: 2;
+  padding: clamp(2rem,6vw,8rem);
+  padding-top: 120px;
+  max-width: 900px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(196,100,42,0.15);
+  border: 1px solid rgba(196,100,42,0.3);
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  color: var(--accent-light);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease-out 0.5s both;
+}
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.08;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s ease-out 0.7s both;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent-light);
+}
+.hero-sub {
+  font-size: clamp(1rem,1.8vw,1.25rem);
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  max-width: 600px;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.8s ease-out 0.9s both;
+}
+.hero-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  animation: fadeUp 0.8s ease-out 1.1s both;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer; border: none;
+  letter-spacing: 0.01em;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--white);
+}
+.btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(196,100,42,0.3); }
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.25);
+}
+.btn-outline:hover { border-color: rgba(255,255,255,0.6); transform: translateY(-2px); }
+.hero-stats {
+  position: absolute;
+  bottom: clamp(2rem,4vw,4rem);
+  right: clamp(2rem,6vw,8rem);
+  display: flex; gap: 3rem;
+  animation: fadeUp 0.8s ease-out 1.3s both;
+}
+.hero-stat {
+  text-align: center;
+}
+.hero-stat .number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+.hero-stat .label {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.3rem;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* ===== TRUST BAR ===== */
+.trust-bar {
+  background: var(--charcoal);
+  padding: 1.8rem clamp(1.5rem,4vw,4rem);
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(1.5rem,4vw,4rem);
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.trust-item {
+  display: flex; align-items: center; gap: 0.6rem;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.trust-item svg { flex-shrink:0; }
+
+/* ===== SECTION STYLES ===== */
+section { padding: clamp(4rem,8vw,8rem) clamp(1.5rem,4vw,4rem); }
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4rem;
+}
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem,4vw,3rem);
+  font-weight: 700;
+  color: var(--charcoal);
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+}
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--warm-gray);
+  line-height: 1.7;
+}
+
+/* ===== SERVICES ===== */
+.services { background: var(--white); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.service-card {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  transition: all 0.4s;
+  overflow: hidden;
+  cursor: pointer;
+}
+.service-card::before {
+  content: '';
+  position: absolute; top:0; left:0; right:0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  border-color: transparent;
+}
+.service-icon {
+  width: 56px; height: 56px;
+  background: rgba(196,100,42,0.08);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: background 0.3s;
+}
+.service-card:hover .service-icon { background: rgba(196,100,42,0.15); }
+.service-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--charcoal);
+}
+.service-card p {
+  color: var(--warm-gray);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+.service-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: gap 0.3s;
+}
+.service-card:hover .service-link { gap: 0.8rem; }
+
+/* ===== ABOUT / WHY CHOOSE ===== */
+.about {
+  background: var(--cream);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+}
+.about-image {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+.about-image img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.about-image .overlay-badge {
+  position: absolute;
+  bottom: 1.5rem; left: 1.5rem;
+  background: var(--accent);
+  color: var(--white);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  font-family: 'Playfair Display', serif;
+}
+.about-image .overlay-badge .big {
+  font-size: 2rem; font-weight: 700; line-height: 1;
+}
+.about-image .overlay-badge .small {
+  font-size: 0.75rem; opacity: 0.85;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.about-text .section-label,
+.about-text .section-title { text-align: left; }
+.about-text .section-title { margin-bottom: 1.5rem; }
+.about-text p {
+  color: var(--warm-gray);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+.features-list {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-bottom: 2.5rem;
+}
+.feature-item {
+  display: flex; align-items: center; gap: 0.7rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--charcoal);
+}
+.feature-check {
+  width: 24px; height: 24px;
+  background: rgba(42,110,78,0.1);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ===== PROCESS ===== */
+.process { background: var(--black); color: var(--white); }
+.process .section-title { color: var(--white); }
+.process .section-desc { color: rgba(255,255,255,0.5); }
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.process-step {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  position: relative;
+}
+.step-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: rgba(196,100,42,0.2);
+  line-height: 1;
+  margin-bottom: 1.2rem;
+}
+.process-step h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--white);
+}
+.process-step p {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.65;
+}
+.process-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 2.5rem; right: -1rem;
+  width: 2rem; height: 1.5px;
+  background: rgba(255,255,255,0.15);
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials { background: var(--white); }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px,1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.testimonial-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  transition: all 0.3s;
+}
+.testimonial-card:hover {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+  transform: translateY(-3px);
+}
+.stars {
+  display: flex; gap: 3px;
+  margin-bottom: 1.2rem;
+}
+.star { color: #e8a838; font-size: 1rem; }
+.testimonial-card blockquote {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--charcoal);
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+.testimonial-author {
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.author-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.author-info .name {
+  font-weight: 600; font-size: 0.95rem;
+  color: var(--charcoal);
+}
+.author-info .loc {
+  font-size: 0.8rem; color: var(--warm-gray);
+}
+
+/* ===== GALLERY ===== */
+.gallery { background: var(--cream); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.gallery-item {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.gallery-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-item.large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.gallery-overlay {
+  position: absolute; inset:0;
+  background: linear-gradient(to top, rgba(10,10,10,0.7), transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex; align-items: flex-end;
+  padding: 1.5rem;
+}
+.gallery-item:hover .gallery-overlay { opacity:1; }
+.gallery-overlay span {
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ===== CTA ===== */
+.cta-section {
+  background:
+    linear-gradient(135deg, rgba(196,100,42,0.95), rgba(163,78,26,0.95)),
+    url('https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=80') center/cover;
+  text-align: center;
+  padding: clamp(4rem,8vw,7rem) clamp(1.5rem,4vw,4rem);
+}
+.cta-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem,4vw,3.2rem);
+  color: var(--white);
+  margin-bottom: 1.2rem;
+  font-weight: 700;
+}
+.cta-section p {
+  color: rgba(255,255,255,0.85);
+  font-size: 1.1rem;
+  max-width: 550px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-white {
+  background: var(--white);
+  color: var(--accent-dark);
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  color: var(--white);
+}
+.btn-ghost:hover { border-color: var(--white); transform: translateY(-2px); }
+
+/* ===== CONTACT FORM ===== */
+.contact { background: var(--white); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.contact-info h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+.contact-info p {
+  color: var(--warm-gray);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+.contact-detail {
+  display: flex; align-items: flex-start; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.contact-detail-icon {
+  width: 44px; height: 44px;
+  background: rgba(196,100,42,0.08);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.contact-detail .detail-label {
+  font-size: 0.8rem;
+  color: var(--warm-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.2rem;
+}
+.contact-detail .detail-value {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--charcoal);
+}
+.contact-detail a {
+  color: var(--charcoal);
+  text-decoration: none;
+}
+.contact-form-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.04);
+}
+.form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.form-subtitle {
+  color: var(--warm-gray);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.03em;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  background: var(--white);
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+  color: var(--charcoal);
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(196,100,42,0.1);
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-group select { cursor: pointer; appearance: auto; }
+.btn-submit {
+  width: 100%;
+  padding: 1rem;
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-submit:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--black);
+  color: rgba(255,255,255,0.6);
+  padding: 4rem clamp(1.5rem,4vw,4rem) 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+}
+.footer-brand .nav-logo { margin-bottom: 1.2rem; }
+.footer-brand p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  max-width: 300px;
+  color: rgba(255,255,255,0.45);
+}
+.footer-col h4 {
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+.footer-col a {
+  display: block;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 0.6rem;
+  transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--accent-light); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .process-grid { grid-template-columns: repeat(2,1fr); }
+  .process-step:not(:last-child)::after { display: none; }
+  .gallery-grid { grid-template-columns: repeat(2,1fr); }
+  .gallery-item.large { grid-column: span 1; grid-row: span 1; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-stats { position: static; margin-top: 3rem; display: flex; }
+  .hero-content { padding-bottom: 2rem; }
+  .about-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .features-list { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .hero-stats { flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== FLOATING CTA ===== */
+.floating-cta {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 900;
+  display: flex; gap: 0.75rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s;
+}
+.floating-cta.visible { opacity: 1; transform: translateY(0); }
+.fab {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+}
+.fab:hover { transform: scale(1.08); }
+.fab-phone { background: var(--green); color: white; }
+.fab-quote { background: var(--accent); color: white; border-radius: 26px; width: auto; padding: 0 1.4rem; font-size: 0.85rem; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+  <div class="preloader-text">MODA</div>
+</div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">M</div>
+    Moda Roofing
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#gallery">Portfolio</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="tel:2484449000" class="nav-phone">📞 (248) 444-9000</a></li>
+    <li><a href="#contact" class="nav-cta">Free Estimate</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#process" onclick="closeMobile()">Process</a>
+  <a href="#gallery" onclick="closeMobile()">Portfolio</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#contact" onclick="closeMobile()">Free Estimate</a>
+  <a href="tel:2484449000">📞 (248) 444-9000</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Licensed & Insured</div>
+    <h1>Your Roof.<br>Our <em>Craft.</em></h1>
+    <p class="hero-sub">Moda Roofing LLC delivers premium roofing, siding, gutter, and exterior services with meticulous craftsmanship and honest pricing your home deserves.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>
+        Schedule Free Estimate
+      </a>
+      <a href="tel:2484449000" class="btn btn-outline">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Call Now
+      </a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="number">500+</div>
+      <div class="label">Projects Done</div>
+    </div>
+    <div class="hero-stat">
+      <div class="number">5.0</div>
+      <div class="label">Star Rating</div>
+    </div>
+    <div class="hero-stat">
+      <div class="number">100%</div>
+      <div class="label">Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Bar -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg width="20" height="20" fill="none" stroke="#c4642a" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Fully Licensed & Insured
+  </div>
+  <div class="trust-item">
+    <svg width="20" height="20" fill="none" stroke="#c4642a" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg>
+    5-Star Rated Contractor
+  </div>
+  <div class="trust-item">
+    <svg width="20" height="20" fill="none" stroke="#c4642a" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    Fast & Reliable Service
+  </div>
+  <div class="trust-item">
+    <svg width="20" height="20" fill="none" stroke="#c4642a" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+    Workmanship Warranty
+  </div>
+</div>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Comprehensive Exterior Solutions</h2>
+    <p class="section-desc">From roof replacements to storm damage repair, we provide full-spectrum exterior services with certified professionals and premium materials.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="28" height="28" fill="none" stroke="#c4642a" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      </div>
+      <h3>Residential Roofing</h3>
+      <p>Complete roof replacement and new installation using top-tier materials from industry-leading manufacturers. Built to last.</p>
+      <a href="#contact" class="service-link">Get a Quote →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="28" height="28" fill="none" stroke="#c4642a" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91A6 6 0 013.77 2.53l3.77 3.77z"/></svg>
+      </div>
+      <h3>Roof Repair</h3>
+      <p>Expert leak detection, shingle repair, flashing replacement, and emergency patching. Fast response when you need it most.</p>
+      <a href="#contact" class="service-link">Get a Quote →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="28" height="28" fill="none" stroke="#c4642a" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+      </div>
+      <h3>Siding Solutions</h3>
+      <p>Vinyl, fiber cement, and engineered wood siding installation to transform your home's curb appeal and protection.</p>
+      <a href="#contact" class="service-link">Get a Quote →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="28" height="28" fill="none" stroke="#c4642a" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 01-2 2H3"/><path d="M21 8h-3a2 2 0 01-2-2V3"/><path d="M3 16h3a2 2 0 012 2v3"/><path d="M16 21v-3a2 2 0 012-2h3"/></svg>
+      </div>
+      <h3>Window Installation</h3>
+      <p>Energy-efficient window replacement and new installations. Improve comfort, reduce energy bills, and add value to your home.</p>
+      <a href="#contact" class="service-link">Get a Quote →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="28" height="28" fill="none" stroke="#c4642a" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      </div>
+      <h3>Gutters & Drainage</h3>
+      <p>Seamless gutter installation, gutter guards, and downspout systems to protect your foundation and landscaping.</p>
+      <a href="#contact" class="service-link">Get a Quote →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="28" height="28" fill="none" stroke="#c4642a" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16"/><path d="M1 21h22"/><path d="M9 7h6M9 11h6M9 15h2"/></svg>
+      </div>
+      <h3>Commercial Roofing</h3>
+      <p>Flat roofing, TPO, EPDM, and metal solutions for commercial properties. Minimize downtime, maximize durability.</p>
+      <a href="#contact" class="service-link">Get a Quote →</a>
+    </div>
+  </div>
+</section>
+
+<!-- About / Why Choose -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-image reveal">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Roofing team at work">
+      <div class="overlay-badge">
+        <div class="big">500+</div>
+        <div class="small">Projects Completed</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">Why Moda Roofing</div>
+      <h2 class="section-title">Built on Trust,<br>Delivered with Excellence</h2>
+      <p>Moda Roofing LLC is a fully licensed and insured roofing contractor committed to superior craftsmanship and transparent communication. Every project we take on receives the same level of care and precision — from a minor repair to a full roof replacement.</p>
+      <div class="features-list">
+        <div class="feature-item">
+          <div class="feature-check">
+            <svg width="14" height="14" fill="none" stroke="#2a6e4e" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          Licensed & Insured
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">
+            <svg width="14" height="14" fill="none" stroke="#2a6e4e" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          Free On-Site Estimates
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">
+            <svg width="14" height="14" fill="none" stroke="#2a6e4e" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          Premium Materials
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">
+            <svg width="14" height="14" fill="none" stroke="#2a6e4e" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          Workmanship Warranty
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">
+            <svg width="14" height="14" fill="none" stroke="#2a6e4e" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          Financing Available
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">
+            <svg width="14" height="14" fill="none" stroke="#2a6e4e" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          Storm Damage Experts
+        </div>
+      </div>
+      <a href="#contact" class="btn btn-primary">Schedule Your Free Estimate</a>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="process" id="process">
+  <div class="section-header reveal">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Simple. Transparent. Professional.</h2>
+    <p class="section-desc">We've streamlined the process so you can focus on what matters. Here's what to expect.</p>
+  </div>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="step-number">01</div>
+      <h4>Free Inspection</h4>
+      <p>We perform a thorough on-site inspection using advanced tools to assess your roof's current condition.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-number">02</div>
+      <h4>Detailed Estimate</h4>
+      <p>You receive a transparent, itemized quote with material options, timelines, and zero hidden fees.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-number">03</div>
+      <h4>Expert Installation</h4>
+      <p>Our certified crew completes your project with precision, keeping your property clean and protected.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-number">04</div>
+      <h4>Final Walkthrough</h4>
+      <p>We review every detail together, ensure your satisfaction, and activate your warranty coverage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="reviews">
+  <div class="section-header reveal">
+    <div class="section-label">Client Reviews</div>
+    <h2 class="section-title">Trusted by Homeowners</h2>
+    <p class="section-desc">Don't just take our word for it. Here's what our clients have to say about working with Moda Roofing.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <blockquote>"Moda Roofing exceeded every expectation. The crew was professional, on time, and left our property spotless. Our new roof looks incredible and the price was very fair."</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">JM</div>
+        <div class="author-info">
+          <div class="name">James M.</div>
+          <div class="loc">Homeowner</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <blockquote>"After a bad storm, Moda came out the next day for an inspection and walked us through the entire insurance process. They handled everything and our roof looks brand new."</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">SK</div>
+        <div class="author-info">
+          <div class="name">Sarah K.</div>
+          <div class="loc">Homeowner</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <blockquote>"We got three quotes and Moda was the most thorough and honest. No pressure, no upselling — just straightforward expertise. Highly recommend for any roofing project."</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">DP</div>
+        <div class="author-info">
+          <div class="name">David P.</div>
+          <div class="loc">Homeowner</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery" id="gallery">
+  <div class="section-header reveal">
+    <div class="section-label">Our Work</div>
+    <h2 class="section-title">Recent Projects</h2>
+    <p class="section-desc">Browse our portfolio of completed residential and commercial projects.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item large reveal">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Completed roofing project">
+      <div class="gallery-overlay"><span>Full Roof Replacement</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Siding project">
+      <div class="gallery-overlay"><span>Siding & Trim</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Modern home exterior">
+      <div class="gallery-overlay"><span>Complete Exterior</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80" alt="Residential project">
+      <div class="gallery-overlay"><span>Architectural Shingles</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80" alt="Gutter installation">
+      <div class="gallery-overlay"><span>Gutters & Drainage</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="reveal">
+    <h2>Ready to Protect Your Home?</h2>
+    <p>Get a free, no-obligation estimate today. Our team is ready to deliver the quality craftsmanship your home deserves.</p>
+    <div class="cta-actions">
+      <a href="#contact" class="btn btn-white">Schedule Free Estimate</a>
+      <a href="tel:2484449000" class="btn btn-ghost">📞 (248) 444-9000</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2>Schedule Your Free Estimate</h2>
+      <p>Fill out the form and one of our roofing specialists will get back to you within 24 hours. Or give us a call — we're always happy to talk.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg width="20" height="20" fill="none" stroke="#c4642a" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.11 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="detail-label">Phone</div>
+          <div class="detail-value"><a href="tel:2484449000">(248) 444-9000</a></div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg width="20" height="20" fill="none" stroke="#c4642a" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>
+        </div>
+        <div>
+          <div class="detail-label">Email</div>
+          <div class="detail-value"><a href="mailto:info@modaroofing.com">info@modaroofing.com</a></div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg width="20" height="20" fill="none" stroke="#c4642a" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="detail-label">Service Area</div>
+          <div class="detail-value">Oakland &amp; Wayne County, Michigan</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-card reveal">
+      <div class="form-title">Request Free Estimate</div>
+      <div class="form-subtitle">We'll get back to you within 24 hours.</div>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" required placeholder="John">
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" required placeholder="Doe">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" required placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label>Phone *</label>
+            <input type="tel" required placeholder="(248) 444-9000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Zip Code</label>
+          <input type="text" placeholder="Enter your zip code">
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Residential Roofing</option>
+            <option>Roof Repair</option>
+            <option>Siding</option>
+            <option>Windows</option>
+            <option>Gutters & Drainage</option>
+            <option>Commercial Roofing</option>
+            <option>Storm Damage</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your project..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Submit Request →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">M</div>
+        Moda Roofing
+      </a>
+      <p>Premium roofing and exterior services. Licensed, insured, and committed to excellence on every project.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Residential Roofing</a>
+      <a href="#services">Roof Repair</a>
+      <a href="#services">Siding</a>
+      <a href="#services">Windows</a>
+      <a href="#services">Gutters</a>
+      <a href="#services">Commercial Roofing</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#about">About Us</a>
+      <a href="#gallery">Our Work</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="#">Financing</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#">Roofing 101</a>
+      <a href="#">Storm Damage Guide</a>
+      <a href="#">FAQ</a>
+      <a href="#">Leave a Review</a>
+      <a href="#">Referral Program</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Moda Roofing LLC. All rights reserved.</span>
+    <span>Licensed & Insured</span>
+  </div>
+</footer>
+
+<!-- Floating CTA -->
+<div class="floating-cta" id="floatingCta">
+  <a href="tel:2484449000" class="fab fab-phone" aria-label="Call us">
+    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.11 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+  </a>
+  <a href="#contact" class="fab fab-quote">Free Estimate</a>
+</div>
+
+<script>
+// Preloader
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('preloader').classList.add('hidden'), 800);
+});
+
+// Navbar scroll
+const nav = document.getElementById('navbar');
+const floating = document.getElementById('floatingCta');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+  floating.classList.toggle('visible', window.scrollY > 600);
+});
+
+// Mobile menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+function closeMobile() { mobileMenu.classList.remove('open'); }
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Form handler
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-submit');
+  btn.textContent = '✓ Request Submitted!';
+  btn.style.background = '#2a6e4e';
+  setTimeout(() => { btn.textContent = 'Submit Request →'; btn.style.background = ''; }, 3000);
+}
+</script>
+</body>
+</html>
